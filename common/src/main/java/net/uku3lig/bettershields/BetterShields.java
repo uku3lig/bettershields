@@ -17,13 +17,12 @@ import net.minecraft.world.phys.Vec3;
 import net.uku3lig.bettershields.config.ShieldConfig;
 import net.uku3lig.ukulib.config.ConfigManager;
 import net.uku3lig.ukulib.utils.Ukutils;
-import org.lwjgl.glfw.GLFW;
 
 public class BetterShields {
     @Getter
     private static final ConfigManager<ShieldConfig> manager = ConfigManager.createDefault(ShieldConfig.class, "bettershields");
 
-    private static final KeyMapping toggle = new KeyMapping("bettershields.toggleSounds", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_UNKNOWN, KeyMapping.Category.register(Identifier.fromNamespaceAndPath("bettershields", "key")));
+    private static final KeyMapping toggle = new KeyMapping("bettershields.toggleSounds", InputConstants.UNKNOWN.getValue(), KeyMapping.Category.register(Identifier.fromNamespaceAndPath("bettershields", "key")));
 
     @Getter
     @Setter
