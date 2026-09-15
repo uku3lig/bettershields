@@ -7,31 +7,32 @@ modId = "bettershields"
 displayName = "BetterShields"
 version = "${version}"
 
-logoFile = "assets/bettershields/icon.png"
+iconFile = "assets/bettershields/icon.png"
 authors = """
 uku
 ItsRecovery (Russian translation)
 """
 description = "client side qol features for shields"
+displayURL = "https://modrinth.com/project/UpdayxEt"
 
 [[dependencies.bettershields]]
 modId = "minecraft"
 type = "required"
-versionRange = "[26.2,)"
+versionRange = "[26.3,)"
 ordering = "NONE"
 side = "CLIENT"
 
 [[dependencies.bettershields]]
 modId = "neoforge"
 type = "required"
-versionRange = "[26.2.0.0-beta,)"
+versionRange = "[26.3.0.0-beta,)"
 ordering = "NONE"
 side = "CLIENT"
 
 [[dependencies.bettershields]]
 modId = "ukulib"
 type = "required"
-versionRange = "[2.1.0,3)"
+versionRange = "[2.2.0,3)"
 ordering = "NONE"
 side = "CLIENT"
 
