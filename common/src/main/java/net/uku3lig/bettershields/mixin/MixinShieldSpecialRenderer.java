@@ -16,19 +16,19 @@ public class MixinShieldSpecialRenderer {
             at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/SubmitNodeCollector;submitModel(Lnet/minecraft/client/model/Model;Ljava/lang/Object;Lcom/mojang/blaze3d/vertex/PoseStack;IIILnet/minecraft/client/resources/model/sprite/SpriteId;Lnet/minecraft/client/resources/model/sprite/SpriteGetter;I)V"),
             index = 5)
     public int changeShieldColor(int tintedColor) {
-        return this.changeColor(tintedColor);
+        return this.bettershields$changeColor(tintedColor);
     }
 
     @ModifyArg(method = "submit(Lnet/minecraft/core/component/DataComponentMap;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;IIZI)V",
             at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/SubmitNodeCollector;submitModel(Lnet/minecraft/client/model/Model;Ljava/lang/Object;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/rendertype/RenderType;IIILnet/minecraft/client/renderer/texture/UvMapping;I)V"),
             index = 6)
     public int changedEnchantedShieldColor(int tintedColor) {
-        return this.changeColor(tintedColor);
+        return this.bettershields$changeColor(tintedColor);
     }
 
     @Unique
-    private int changeColor(int tintedColor) {
-        boolean isPlayerSelf = Minecraft.getInstance().player.is(BetterShields.getCurrentRenderedAvatar());
+    private int bettershields$changeColor(int tintedColor) {
+        boolean isPlayerSelf = Minecraft.getInstance().player.equals(BetterShields.getCurrentRenderedAvatar());
 
         ShieldConfig config = BetterShields.getManager().getConfig();
         // only color other player's shield if that's set to true
